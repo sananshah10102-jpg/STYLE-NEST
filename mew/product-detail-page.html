@@ -1,0 +1,767 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Product Details</title>
+
+        <link
+            href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+            rel="stylesheet" />
+
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+                font-family: "Poppins", sans-serif;
+            }
+
+            body {
+                background: #f5f5f5;
+            }
+
+            .navbar {
+                display: flex;
+                justify-content: space-between;
+                padding: 20px 8%;
+                background: white;
+                box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            }
+
+            .logo {
+                font-size: 26px;
+                font-weight: 700;
+                text-decoration: none;
+                color: black;
+            }
+
+            .container {
+                padding: 60px 8%;
+            }
+
+            .product-box {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 40px;
+                background: white;
+                padding: 40px;
+                border-radius: 20px;
+                box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            }
+
+            .product-box img {
+                width: 100%;
+                border-radius: 15px;
+            }
+
+            h1 {
+                font-size: 36px;
+                margin-bottom: 10px;
+            }
+
+            .price {
+                font-size: 28px;
+                font-weight: bold;
+                margin: 10px 0;
+            }
+
+            .desc {
+                color: #555;
+                margin-bottom: 20px;
+                line-height: 1.6;
+            }
+
+            button {
+                padding: 14px 25px;
+                background: black;
+                color: white;
+                border: none;
+                border-radius: 30px;
+                cursor: pointer;
+            }
+
+            button:hover {
+                background: #333;
+            }
+
+            .reviews {
+                margin: 15px 0;
+                font-size: 18px;
+                color: #f4b400;
+            }
+
+            .reviews span {
+                color: #555;
+                font-size: 15px;
+            }
+
+            .sizes {
+                margin: 25px 0;
+            }
+
+            .sizes h3 {
+                margin-bottom: 10px;
+            }
+
+            .size-btn {
+                background: white;
+                color: black;
+                border: 1px solid #ccc;
+                padding: 10px 18px;
+                margin-right: 10px;
+                border-radius: 10px;
+                cursor: pointer;
+                transition: 0.3s;
+            }
+
+            .size-btn:hover {
+                background: black;
+                color: white;
+            }
+
+            .size-btn.active {
+                background: black;
+                color: white;
+                border-color: black;
+            }
+
+            .back-btn {
+                background: black;
+                color: white;
+                border: none;
+                padding: 10px 18px;
+                border-radius: 10px;
+                cursor: pointer;
+                margin-bottom: 20px;
+                font-size: 16px;
+            }
+
+            .back-btn:hover {
+                background: #333;
+            }
+
+            .footer {
+                background: #111;
+                color: white;
+                margin-top: 80px;
+                padding: 40px 8% 20px;
+            }
+
+            .footer-container {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+                gap: 30px;
+            }
+
+            .footer-box h2,
+            .footer-box h3 {
+                margin-bottom: 15px;
+            }
+
+            .footer-box p,
+            .footer-box a {
+                color: #bbb;
+                text-decoration: none;
+                display: block;
+                margin: 8px 0;
+            }
+
+            .footer-bottom {
+                text-align: center;
+                margin-top: 30px;
+                border-top: 1px solid #333;
+                padding-top: 20px;
+                color: #aaa;
+            }
+
+            .quantity {
+                margin: 20px 0;
+            }
+
+            .quantity button {
+                padding: 8px 15px;
+                border: none;
+                background: black;
+                color: white;
+                border-radius: 8px;
+                cursor: pointer;
+            }
+
+            .quantity span {
+                margin: 0 15px;
+                font-size: 18px;
+            }
+
+            .desc h3 {
+                margin-top: 15px;
+                color: #111;
+            }
+
+            .desc p {
+                margin-bottom: 10px;
+                color: #555;
+                line-height: 1.6;
+            }
+            
+            
+        </style>
+    </head>
+
+    <body>
+        <div class="navbar">
+            <a href="index.html" class="logo" style="display: flex; align-items: center; gap: 8px">
+                <span style="font-size: 28px">🛍️</span>
+                <span>
+                    <span style="color: black">STYLE</span>
+                    <span style="color: #e63946">NEST</span>
+                </span>
+            </a>
+            <a href="cart.html" id="cartIcon" style="text-decoration: none; color: black; position: relative">
+                🛒 <span id="cartCount">0</span>
+            </a>
+        </div>
+
+        <div class="container">
+            <button class="back-btn" onclick="goBack()">← Back</button>
+            <div class="product-box">
+                <img id="img" src="" />
+
+                <div>
+                    <h1 id="name"></h1>
+
+                    <div class="price" id="price"></div>
+
+                    <div class="reviews">
+                        ⭐⭐⭐⭐⭐
+                        <span>(120 Reviews)</span>
+                    </div>
+
+                    <div class="sizes">
+                        <h3>Select Size</h3>
+
+                        <button class="size-btn">S</button>
+                        <button class="size-btn">M</button>
+                        <button class="size-btn">L</button>
+                        <button class="size-btn">XL</button>
+                    </div>
+
+                    <p class="desc" id="desc"></p>
+
+                    <div class="quantity">
+                        <h3>Quantity</h3>
+
+                        <button onclick="changeQty(-1)">-</button>
+                        <span id="qty">1</span>
+                        <button onclick="changeQty(1)">+</button>
+                    </div>
+
+                    <button onclick="addToCart()">Add To Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <div class="footer-container">
+                <div class="footer-box">
+                    <h2>Fashion Hub</h2>
+                    <p>Premium Ecommerce Fashion Store.</p>
+                </div>
+
+                <div class="footer-box">
+                    <h3>Quick Links</h3>
+                    <a href="index.html">Home</a>
+                    <a href="product.html">Products</a>
+                    <a href="cart.html">Cart</a>
+                </div>
+
+                <div class="footer-box">
+                    <h3>Support</h3>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms</a>
+                </div>
+
+                <div class="footer-box">
+                    <h3>Contact</h3>
+                    <p>📍 Pakistan</p>
+                    <p>📞 +92 3439448803</p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">© 2026 Fashion Hub. All Rights Reserved.</div>
+        </footer>
+
+        <script>
+            const products = {
+                shirt1: {
+                    name: "Royal Ace White Shirt",
+                    price: 35,
+                    image: "imagesm/shirt1.jpg",
+                    desc: `
+<h3>Product Overview</h3>
+<p>This stylish modern shirt is designed for both comfort and fashion, making it perfect for everyday wear.</p>
+
+<h3>Design & Style</h3>
+<p>It features a sleek modern look with premium stitching and a clean finish.</p>
+
+<h3>Comfort & Fit</h3>
+<p>Soft fabric ensures all-day comfort and easy movement.</p>
+
+<h3>Material Quality</h3>
+<p>Made from high-quality breathable fabric for long-lasting use.</p>
+
+<h3>Why Choose This Product</h3>
+<p>Perfect balance of style, comfort, and durability.</p>
+`
+                },
+
+                shirt2: { 
+                    name: "Blue Wave Music Shirt",
+                    price: 35,
+                    image: "imagesm/shirt2.jpg",
+                    desc: `
+<h3>Product Overview</h3>
+<p>This stylish shirt is perfect for a modern and trendy look. It is designed for people who love music and fashion together.</p>
+
+<h3>Design & Style</h3>
+<p>The shirt has a cool music-themed design that gives it a unique and eye-catching appearance.</p>
+
+<h3>Comfort & Fit</h3>
+<p>It is made with soft and lightweight fabric, so it feels comfortable to wear all day. The relaxed fit makes it easy to move and stay comfortable.</p>
+
+<h3>Material Quality</h3>
+<p>The fabric is smooth, breathable, and durable, ensuring long-lasting use and comfort even after many washes.</p>
+
+<h3>Why Choose This Product</h3>
+<p>This shirt is perfect for casual wear, outings, and parties. It gives a stylish and modern look with a simple yet cool design.</p>
+`    
+                },
+                
+                shirt3: { 
+                name: "Grey Modern Fit Shirt",
+                price: 35, 
+                image: "imagesm/shirt3.jpg",
+                desc: `
+<h3>Product Overview</h3>
+<p>This stylish grey shirt is designed for a simple and modern look. It is perfect for people who like clean and classy fashion.</p>
+
+<h3>Design & Style</h3>
+<p>The shirt has a minimal and elegant design that makes it suitable for both casual and semi-formal wear.</p>
+
+<h3>Comfort & Fit</h3>
+<p>Made with soft and breathable fabric, it keeps you comfortable all day. The relaxed fit allows easy movement and comfort.</p>
+
+<h3>Material Quality</h3>
+<p>High-quality fabric ensures durability and long-lasting use. It stays soft and fresh even after multiple washes.</p>
+
+<h3>Why Choose This Product</h3>
+<p>This grey shirt is a perfect choice for everyday wear, office use, and casual outings. It gives a clean, stylish, and confident look.</p>
+` },
+                
+                shirt4: { 
+                name: "Shirt4",
+                price: 35, 
+                image: "imagesm/shirt4.jpg",
+                desc: `
+<h3>Product Overview</h3>
+<p>This stylish white and green shirt is designed for a fresh and modern look. It gives a clean and energetic style that stands out in everyday fashion.</p>
+
+<h3>Design & Style</h3>
+<p>The shirt features a smooth white base with green accents that create a refreshing and trendy appearance. Its simple design makes it easy to match with any outfit.</p>
+
+<h3>Comfort & Fit</h3>
+<p>Made with soft and breathable fabric, it keeps you comfortable all day. The relaxed fit allows easy movement and a natural feel.</p>
+
+<h3>Material Quality</h3>
+<p>The fabric is durable, lightweight, and long-lasting, ensuring comfort even after many washes while maintaining its fresh look.</p>
+
+<h3>Why Choose This Product</h3>
+<p>This shirt is perfect for casual wear, outings, and daily use. It gives a clean, fresh, and stylish look suitable for all occasions.</p>
+` },
+                
+                shirt5: {
+                name: "Midnight Blue Black Shirt",
+                price: 49, 
+                image: "imagesm/shirt5.jpg", 
+                desc: `
+<h3>Product Overview</h3>
+<p>This stylish black and blue shirt is designed for a bold and modern look. It is perfect for people who like strong and fashionable outfits.</p>
+
+<h3>Design & Style</h3>
+<p>The shirt features a dark black base with blue accents that create a powerful and eye-catching contrast. Its modern design gives a trendy streetwear feel.</p>
+
+<h3>Comfort & Fit</h3>
+<p>Made with soft and breathable fabric, it provides all-day comfort. The relaxed fit allows easy movement and a comfortable wearing experience.</p>
+
+<h3>Material Quality</h3>
+<p>High-quality fabric ensures durability and long-lasting use while maintaining color and softness even after multiple washes.</p>
+
+<h3>Why Choose This Product</h3>
+<p>This shirt is perfect for casual wear, outings, and parties. It gives a stylish, bold, and confident look for any occasion.</p>
+` },
+                
+                shirt6: { 
+                name: "Emerald Casual Shirt", 
+                price: 27, 
+                image: "imagesm/shirt6.jpg", 
+                desc: `
+<h3>Product Overview</h3>
+<p>This stylish green shirt is designed for a fresh and natural look. It is perfect for people who like simple, clean, and modern fashion.</p>
+
+<h3>Design & Style</h3>
+<p>The shirt features a solid green tone that gives a calm and stylish appearance. Its minimal design makes it suitable for everyday wear.</p>
+
+<h3>Comfort & Fit</h3>
+<p>Made with soft and breathable fabric, it ensures all-day comfort. The relaxed fit allows easy movement and a comfortable feel.</p>
+
+<h3>Material Quality</h3>
+<p>High-quality fabric provides durability and long-lasting use while keeping the shirt soft and comfortable even after washing.</p>
+
+<h3>Why Choose This Product</h3>
+<p>This green shirt is perfect for casual wear, outings, and daily use. It gives a clean, fresh, and confident look for any occasion.</p>
+` },
+                shirt7: {
+                name: "Grey Black Modern Fit Shirt",
+                price: 43, 
+                image: "imagesm/shirt7.jpg",
+                desc: `
+<h3>Product Overview</h3>
+<p>This stylish black and grey shirt is designed for a strong and modern look. It is perfect for people who like bold and classy fashion.</p>
+
+<h3>Design & Style</h3>
+<p>The shirt features a mix of black and grey tones that create a powerful and balanced look. Its modern design makes it suitable for casual and streetwear outfits.</p>
+
+<h3>Comfort & Fit</h3>
+<p>Made with soft and breathable fabric, it ensures all-day comfort. The relaxed fit allows easy movement and a comfortable wearing experience.</p>
+
+<h3>Material Quality</h3>
+<p>The fabric is durable, lightweight, and long-lasting, keeping its shape and color even after many washes.</p>
+
+<h3>Why Choose This Product</h3>
+<p>This shirt is perfect for daily wear, outings, and casual events. It gives a stylish, confident, and modern appearance.</p>
+`},
+                shirt8: {
+                name: "Pastel Pink Style Shirt",
+                price: 43, 
+                image: "imagesm/shirt8.jpg",
+                desc: `
+<h3>Product Overview</h3>
+<p>This stylish light pink shirt is designed for a soft and elegant look. It is perfect for people who like simple, clean, and modern fashion.</p>
+
+<h3>Design & Style</h3>
+<p>The shirt features a light pink tone that gives a fresh and attractive appearance. Its minimal design makes it suitable for both casual and semi-casual wear.</p>
+
+<h3>Comfort & Fit</h3>
+<p>Made with soft and breathable fabric, it provides all-day comfort. The relaxed fit allows easy movement and a comfortable wearing experience.</p>
+
+<h3>Material Quality</h3>
+<p>The fabric is lightweight, durable, and long-lasting, ensuring comfort and softness even after multiple washes.</p>
+
+<h3>Why Choose This Product</h3>
+<p>This light pink shirt is perfect for daily wear, outings, and special casual events. It gives a fresh, soft, and stylish look.</p>
+`},
+              shirt9: {
+                name: "White Yellow Urban Shirt",
+                price: 33, 
+                image: "imagesm/shirt9.jpg",
+                desc: `
+<h3>Product Overview</h3>
+<p>This stylish yellow and white shirt is designed for a bright and refreshing look. It is perfect for people who enjoy cheerful and modern fashion.</p>
+
+<h3>Design & Style</h3>
+<p>The shirt features a clean white base with yellow accents that create a vibrant and eye-catching appearance. Its modern design gives a fresh and trendy style.</p>
+
+<h3>Comfort & Fit</h3>
+<p>Made with soft and breathable fabric, it keeps you comfortable throughout the day. The relaxed fit allows easy movement and a comfortable feel.</p>
+
+<h3>Material Quality</h3>
+<p>The fabric is lightweight, durable, and long-lasting, ensuring comfort and maintaining its fresh look even after multiple washes.</p>
+
+<h3>Why Choose This Product</h3>
+<p>This shirt is perfect for casual wear, outings, and daily fashion. It gives a bright, stylish, and energetic look for any occasion.</p>
+`},
+                shirt10: {
+                name: "Soft Green Urban Shirt",
+                price: 31, 
+                image: "imagesm/shirt10.jpg",
+                desc: `
+<h3>Product Overview</h3>
+<p>This stylish light green and white shirt is designed for a fresh and modern look. It is perfect for people who enjoy clean and simple fashion.</p>
+
+<h3>Design & Style</h3>
+<p>The shirt features a smooth white base with light green accents that create a soft and refreshing appearance. Its modern design gives a calm and trendy vibe.</p>
+
+<h3>Comfort & Fit</h3>
+<p>Made with soft and breathable fabric, it provides all-day comfort. The relaxed fit allows easy movement and a comfortable wearing experience.</p>
+
+<h3>Material Quality</h3>
+<p>The fabric is lightweight, durable, and long-lasting, keeping the shirt soft and fresh even after multiple washes.</p>
+
+<h3>Why Choose This Product</h3>
+<p>This shirt is perfect for casual wear, outings, and daily use. It gives a fresh, stylish, and elegant look for any occasion.</p>
+`},
+            shirt11: {
+                name: "Red Blue Street Style Shirt",
+                price: 47, 
+                image: "imagesm/shirt11.jpg",
+                desc: `
+<h3>Product Overview</h3>
+<p>This stylish red and blue shirt is designed for a bold and energetic look. It is perfect for people who enjoy modern and eye-catching fashion.</p>
+
+<h3>Design & Style</h3>
+<p>The shirt features a powerful mix of red and blue tones that create a vibrant and trendy appearance. Its modern design gives a cool streetwear vibe.</p>
+
+<h3>Comfort & Fit</h3>
+<p>Made with soft and breathable fabric, it provides all-day comfort. The relaxed fit allows easy movement and a comfortable feel.</p>
+
+<h3>Material Quality</h3>
+<p>The fabric is lightweight, durable, and designed for long-lasting use while maintaining softness and color after many washes.</p>
+
+<h3>Why Choose This Product</h3>
+<p>This shirt is perfect for casual wear, outings, and parties. It gives a stylish, confident, and modern look for every occasion.</p>
+`},
+            shirt12: {
+                name: "Pink Edge Black Shirt",
+                price: 53, 
+                image: "imagesm/shirt12.jpg",
+                desc: `
+<h3>Product Overview</h3>
+<p>This stylish black and pink shirt is designed for a bold and trendy look. It is perfect for people who enjoy modern fashion with a unique touch.</p>
+
+<h3>Design & Style</h3>
+<p>The shirt features a strong black base with pink accents that create a stylish and eye-catching appearance. Its modern design gives a cool and fashionable vibe.</p>
+
+<h3>Comfort & Fit</h3>
+<p>Made with soft and breathable fabric, it provides all-day comfort. The relaxed fit allows easy movement and a comfortable wearing experience.</p>
+
+<h3>Material Quality</h3>
+<p>The fabric is lightweight, durable, and long-lasting, keeping the shirt soft and fresh even after multiple washes.</p>
+
+<h3>Why Choose This Product</h3>
+<p>This shirt is perfect for casual wear, outings, and parties. It gives a stylish, confident, and modern look for any occasion.</p>
+`},
+                
+                shirt13: {
+                name: "Fresh Pink Fashion Shirt",
+                price: 69, 
+                image: "imagesm/shirt13.jpg",
+                desc: `
+<h3>Product Overview</h3>
+<p>This stylish pink and white shirt is designed for a soft and modern look. It is perfect for people who enjoy clean, fresh, and trendy fashion.</p>
+
+<h3>Design & Style</h3>
+<p>The shirt features a smooth white base with pink accents that create a bright and attractive appearance. Its simple and modern design gives a fresh fashion vibe.</p>
+
+<h3>Comfort & Fit</h3>
+<p>Made with soft and breathable fabric, it provides all-day comfort. The relaxed fit allows easy movement and a comfortable feel.</p>
+
+<h3>Material Quality</h3>
+<p>The fabric is lightweight, durable, and long-lasting, ensuring softness and comfort even after multiple washes.</p>
+
+<h3>Why Choose This Product</h3>
+<p>This shirt is perfect for casual wear, outings, and daily fashion. It gives a fresh, stylish, and elegant look for any occasion.</p>
+`},
+                    
+                    
+                    shirt14: {
+                name: "Blue Breeze Fashion Shirt",
+                price: 61, 
+                image: "imagesm/shirt14.jpg",
+                desc: `
+<h3>Product Overview</h3>
+<p>This stylish blue and white shirt is designed for a fresh and modern look. It is perfect for people who enjoy clean and trendy fashion.</p>
+
+<h3>Design & Style</h3>
+<p>The shirt features a smooth white base with blue accents that create a cool and refreshing appearance. Its modern design gives a stylish and classy vibe.</p>
+
+<h3>Comfort & Fit</h3>
+<p>Made with soft and breathable fabric, it provides all-day comfort. The relaxed fit allows easy movement and a comfortable wearing experience.</p>
+
+<h3>Material Quality</h3>
+<p>The fabric is lightweight, durable, and designed for long-lasting use while maintaining softness after multiple washes.</p>
+
+<h3>Why Choose This Product</h3>
+<p>This shirt is perfect for casual wear, outings, and daily use. It gives a clean, stylish, and confident look for any occasion.</p>
+`},
+            shirt15: {
+                name: "Dual Tone Classic Shirt",
+                price: 10.23, 
+                image: "imagesm/shirt15.jpg",
+                desc: `
+<h3>Product Overview</h3>
+<p>This stylish black and white shirt is designed for a bold and modern look. It is perfect for people who enjoy clean and fashionable outfits.</p>
+
+<h3>Design & Style</h3>
+<p>The shirt features a classic combination of black and white tones that create a sharp and eye-catching appearance. Its modern design gives a trendy and stylish vibe.</p>
+
+<h3>Comfort & Fit</h3>
+<p>Made with soft and breathable fabric, it provides all-day comfort. The relaxed fit allows easy movement and a comfortable wearing experience.</p>
+
+<h3>Material Quality</h3>
+<p>The fabric is lightweight, durable, and long-lasting, ensuring softness and maintaining its quality even after many washes.</p>
+
+<h3>Why Choose This Product</h3>
+<p>This shirt is perfect for casual wear, outings, and parties. It gives a stylish, confident, and modern look for any occasion.</p>
+`},
+            shirt16: {
+                name: "Brown Edge Black Shirt",
+                price: 23, 
+                image: "imagesm/shirt16.jpg",
+                desc: `
+<h3>Product Overview</h3>
+<p>This stylish black and brown shirt is designed for a bold and classy look. It is perfect for people who enjoy modern fashion with earthy tones.</p>
+
+<h3>Design & Style</h3>
+<p>The shirt features a strong black base with brown accents that create a warm and stylish appearance. Its modern design gives a smart and fashionable vibe.</p>
+
+<h3>Comfort & Fit</h3>
+<p>Made with soft and breathable fabric, it provides all-day comfort. The relaxed fit allows easy movement and a comfortable wearing experience.</p>
+
+<h3>Material Quality</h3>
+<p>The fabric is lightweight, durable, and long-lasting, ensuring softness and maintaining its quality even after multiple washes.</p>
+
+<h3>Why Choose This Product</h3>
+<p>This shirt is perfect for casual wear, outings, and daily fashion. It gives a stylish, confident, and modern look for any occasion.</p>
+`},
+                shirt17: {
+                name: "",
+                price: 33, 
+                image: "imagesm/shirt17.jpg",
+                desc: `
+<h3>Product Overview</h3>
+<p>This stylish green and white shirt is designed for a fresh and modern look. It is perfect for people who enjoy clean and trendy fashion.</p>
+
+<h3>Design & Style</h3>
+<p>The shirt features a smooth white base with green accents that create a refreshing and eye-catching appearance. Its modern design gives a stylish and natural vibe.</p>
+
+<h3>Comfort & Fit</h3>
+<p>Made with soft and breathable fabric, it provides all-day comfort. The relaxed fit allows easy movement and a comfortable wearing experience.</p>
+
+<h3>Material Quality</h3>
+<p>The fabric is lightweight, durable, and long-lasting, ensuring softness and maintaining its quality even after multiple washes.</p>
+
+<h3>Why Choose This Product</h3>
+<p>This shirt is perfect for casual wear, outings, and daily use. It gives a fresh, stylish, and confident look for any occasion.</p>
+`},
+                shirt18: {
+                name: "Triple Tone",
+                price: 29, 
+                image: "imagesm/shirt18.jpg",
+                desc: `
+<h3>Product Overview</h3>
+<p>This stylish black, brown, and white shirt is designed for a modern and classy look. It is perfect for people who enjoy bold and trendy fashion.</p>
+
+<h3>Design & Style</h3>
+<p>The shirt features a balanced mix of black, brown, and white tones that create a unique and eye-catching appearance. Its modern design gives a smart and fashionable vibe.</p>
+
+<h3>Comfort & Fit</h3>
+<p>Made with soft and breathable fabric, it provides all-day comfort. The relaxed fit allows easy movement and a comfortable feel.</p>
+
+<h3>Material Quality</h3>
+<p>The fabric is lightweight, durable, and long-lasting, ensuring softness and maintaining quality even after multiple washes.</p>
+
+<h3>Why Choose This Product</h3>
+<p>This shirt is perfect for casual wear, outings, and daily fashion. It gives a stylish, confident, and modern look for any occasion.</p>
+`},
+                shirt19: {
+                name: "Sky Earth Blend",
+                price: 35, 
+                image: "imagesm/shirt19.jpg",
+                desc: `
+<h3>Product Overview</h3>
+<p>This stylish light blue, light brown, and white shirt is designed for a fresh and modern look. It is perfect for people who like soft, clean, and trendy fashion.</p>
+
+<h3>Design & Style</h3>
+<p>The shirt features a balanced mix of light blue, light brown, and white tones that create a calm and eye-catching appearance. Its modern design gives a smooth and stylish vibe.</p>
+
+<h3>Comfort & Fit</h3>
+<p>Made with soft and breathable fabric, it provides all-day comfort. The relaxed fit allows easy movement and a comfortable wearing experience.</p>
+
+<h3>Material Quality</h3>
+<p>The fabric is lightweight, durable, and long-lasting, ensuring softness and maintaining its quality even after many washes.</p>
+
+<h3>Why Choose This Product</h3>
+<p>This shirt is perfect for casual wear, outings, and daily fashion. It gives a fresh, stylish, and elegant look for any occasion.</p>
+`},
+                shirt20: {
+                name: "Sky Earth Blend",
+                price: 39, 
+                image: "imagesm/shirt20.jpg",
+                desc: `
+<h3>Product Overview</h3>
+<p>This stylish light blue, light brown, and white shirt is designed for a fresh and modern look. It is perfect for people who like soft, clean, and trendy fashion.</p>
+
+<h3>Design & Style</h3>
+<p>The shirt features a balanced mix of light blue, light brown, and white tones that create a calm and eye-catching appearance. Its modern design gives a smooth and stylish vibe.</p>
+
+<h3>Comfort & Fit</h3>
+<p>Made with soft and breathable fabric, it provides all-day comfort. The relaxed fit allows easy movement and a comfortable wearing experience.</p>
+
+<h3>Material Quality</h3>
+<p>The fabric is lightweight, durable, and long-lasting, ensuring softness and maintaining its quality even after many washes.</p>
+
+<h3>Why Choose This Product</h3>
+<p>This shirt is perfect for casual wear, outings, and daily fashion. It gives a fresh, stylish, and elegant look for any occasion.</p>
+`}
+            };
+                
+
+            const params = new URLSearchParams(window.location.search);
+            const id = params.get("id");
+
+            if (products[id]) {
+                document.getElementById("name").innerText = products[id].name;
+                document.getElementById("price").innerText = "$" + products[id].price;
+                document.getElementById("img").src = products[id].image;
+                document.getElementById("desc").innerHTML = products[id].desc;
+            } else {
+                document.body.innerHTML = "<h2 style='padding:50px'>Product not found</h2>";
+            }
+
+            const sizeButtons = document.querySelectorAll(".size-btn");
+            let selectedSize = "";
+
+            sizeButtons.forEach((button) => {
+                button.addEventListener("click", () => {
+                    sizeButtons.forEach((btn) => btn.classList.remove("active"));
+                    button.classList.add("active");
+                    selectedSize = button.innerText;
+                });
+            });
+
+            function updateCartCount() {
+                let cart = JSON.parse(localStorage.getItem("cart")) || [];
+                document.getElementById("cartCount").innerText = cart.length;
+            }
+
+            updateCartCount();
+
+            let qty = 1;
+
+            function changeQty(value) {
+                qty = Math.max(1, qty + value);
+                document.getElementById("qty").innerText = qty;
+            }
+
+            function addToCart() {
+                let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+                cart.push({
+                    id: id,
+                    name: products[id].name,
+                    price: products[id].price,
+                    image: products[id].image,
+                    quantity: qty,
+                    size: selectedSize
+                });
+
+                localStorage.setItem("cart", JSON.stringify(cart));
+                window.location.href = "cart.html";
+            }
+
+            function goBack() {
+                window.history.back();
+            }
+        </script>
+    </body>
+</html>

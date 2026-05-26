@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Checkout - Fashion Hub</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+font-family:Poppins;
+background:linear-gradient(135deg,#f5f5f5,#e9e9e9);
+margin:0;
+}
+
+.container{
+max-width:900px;
+margin:40px auto;
+background:white;
+border-radius:25px;
+padding:30px;
+box-shadow:0 15px 40px rgba(0,0,0,0.1);
+}
+
+h1{
+text-align:center;
+margin-bottom:30px;
+}
+
+.summary{
+background:#f8ffe3;
+padding:20px;
+border-radius:15px;
+margin-bottom:20px;
+}
+
+.item{
+display:flex;
+align-items:center;
+gap:15px;
+margin:10px 0;
+}
+
+.item img{
+width:60px;
+height:60px;
+object-fit:cover;
+border-radius:10px;
+}
+
+input, textarea{
+width:100%;
+padding:12px;
+margin:10px 0;
+border-radius:10px;
+border:1px solid #ddd;
+}
+
+.payment-box{
+background:#f7f7f7;
+padding:20px;
+border-radius:15px;
+margin-top:15px;
+}
+
+.payment-option{
+margin:10px 0;
+}
+
+.qr-section{
+display:none;
+margin-top:20px;
+text-align:center;
+}
+
+.qr-grid{
+display:flex;
+gap:20px;
+justify-content:center;
+flex-wrap:wrap;
+}
+
+.qr-card{
+background:white;
+padding:15px;
+border-radius:15px;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+.qr-card img{
+width:180px;
+height:180px;
+object-fit:cover;
+border-radius:10px;
+}
+
+button{
+width:100%;
+padding:15px;
+margin-top:20px;
+background:black;
+color:white;
+border:none;
+border-radius:15px;
+font-size:16px;
+cursor:pointer;
+}
+
+button:hover{
+background:#333;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Checkout</h1>
+
+<!-- ORDER -->
+<div class="summary">
+<h2>Your Order</h2>
+<div id="orderList"></div>
+<h3>Total: $<span id="total">0</span></h3>
+</div>
+
+<!-- FORM -->
+<form id="checkoutForm">
+
+<input type="text" placeholder="Full Name" required>
+<input type="text" placeholder="Phone Number" required>
+<textarea placeholder="Full Address" required></textarea>
+
+<!-- PAYMENT -->
+<div class="payment-box">
+
+<h3>Select Payment Method</h3>
+
+<label class="payment-option">
+<input type="radio" name="pay" value="cod" checked>
+Cash on Delivery
+</label>
+
+<label class="payment-option">
+<input type="radio" name="pay" value="online">
+Online Payment (JazzCash / Easypaisa)
+</label>
+
+<!-- QR SECTION -->
+<div class="qr-section" id="qrBox">
+
+<h3>Scan & Pay</h3>
+
+<div class="qr-grid">
+
+<div class="qr-card">
+<h4>JazzCash</h4>
+<img src="images/jazzcash-qr.png">
+</div>
+
+<div class="qr-card">
+<h4>Easypaisa</h4>
+<img src="images/easypaisa-qr.png">
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<button type="submit">Place Order</button>
+
+</form>
+
+</div>
+
+<script src="cart.js"></script>
+
+<script>
+
+// LOAD CART
+function loadCheckout(){
+
+let cart = getCart();
+let box = document.getElementById("orderList");
+let total = 0;
+
+box.innerHTML = "";
+
+cart.forEach(item => {
+
+total += item.price * item.qty;
+
+box.innerHTML += `
+<div class="item">
+
+<img src="${item.image}">
+
+<div>
+<b>${item.name}</b>
+<p>$${item.price} x ${item.qty}</p>
+</div>
+
+</div>
+`;
+
+});
+
+document.getElementById("total").innerText = total;
+}
+
+loadCheckout();
+
+// SHOW QR WHEN ONLINE SELECTED
+document.querySelectorAll("input[name='pay']").forEach(radio => {
+
+radio.addEventListener("change", function(){
+
+let qr = document.getElementById("qrBox");
+
+if(this.value === "online"){
+qr.style.display = "block";
+} else {
+qr.style.display = "none";
+}
+
+});
+
+});
+
+// ORDER SUBMIT
+document.getElementById("checkoutForm").addEventListener("submit", function(e){
+
+e.preventDefault();
+
+localStorage.removeItem("cart");
+
+alert("Order Placed Successfully!");
+window.location.href = "index.html";
+
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login - StyleNest</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: linear-gradient(135deg, #0f0f0f, #2c2c2c);
+}
+
+/* LOGIN CARD */
+.container{
+    width:380px;
+    padding:40px;
+    border-radius:25px;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(18px);
+    box-shadow: 0 25px 60px rgba(0,0,0,0.4);
+    color:white;
+    animation: fadeIn 0.8s ease;
+}
+
+/* TITLE */
+.container h1{
+    text-align:center;
+    font-size:28px;
+    margin-bottom:25px;
+}
+
+.container p{
+    text-align:center;
+    font-size:13px;
+    color:#ccc;
+    margin-bottom:25px;
+}
+
+/* INPUT BOX */
+.input-box{
+    margin-bottom:18px;
+}
+
+.input-box input{
+    width:100%;
+    padding:14px;
+    border:none;
+    outline:none;
+    border-radius:12px;
+    font-size:14px;
+    background: rgba(255,255,255,0.9);
+    transition:0.3s;
+}
+
+.input-box input:focus{
+    transform:scale(1.02);
+}
+
+/* BUTTON */
+button{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    background:black;
+    color:white;
+    font-size:15px;
+    cursor:pointer;
+    transition:0.3s ease;
+    box-shadow:0 10px 25px rgba(0,0,0,0.3);
+}
+
+button:hover{
+    background:#222;
+    transform:translateY(-3px);
+}
+
+/* TEXT */
+.text{
+    text-align:center;
+    margin-top:18px;
+    font-size:13px;
+    color:#ccc;
+}
+
+.text a{
+    color:white;
+    font-weight:600;
+    text-decoration:none;
+}
+
+.text a:hover{
+    text-decoration:underline;
+}
+
+/* ANIMATION */
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Welcome Back</h1>
+    <p>Login to continue shopping at StyleNest</p>
+
+    <div class="input-box">
+        <input type="email" placeholder="Email Address">
+    </div>
+
+    <div class="input-box">
+        <input type="password" placeholder="Password">
+    </div>
+
+    <button onclick="login()">Login</button>
+
+    <div class="text">
+        Don’t have an account? <a href="signup.html">Sign Up</a>
+    </div>
+
+</div>
+ 
+    <script>
+function login(){
+    let email = document.querySelectorAll("input")[0].value;
+    let password = document.querySelectorAll("input")[1].value;
+
+    let savedUser = JSON.parse(localStorage.getItem("user"));
+
+    if(!savedUser){
+        alert("No account found. Please sign up first.");
+        return;
+    }
+
+    if(email === savedUser.email && password === savedUser.password){
+        alert("Login successful! Welcome " + savedUser.name);
+        localStorage.setItem("loggedIn", "true");
+        window.location.href = "index.html";
+    }
+    else{
+        alert("Invalid email or password");
+    }
+}
+</script>
+</body>
+</html>
